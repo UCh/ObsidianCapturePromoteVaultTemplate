@@ -1,0 +1,26 @@
+/* Shrink property table padding & font */
+.metadata-container,
+.metadata-properties {
+  font-size: 0.8em;
+  line-height: 1.2;
+}
+.metadata-property {
+  padding: 2px 4px !important;
+}
+
+/* Optional: collapse by default (safe fallback for old Obsidian) */
+.metadata-container {
+  max-height: 1.6em;
+  overflow: hidden;
+}
+.metadata-container:hover,
+.metadata-container.is-collapsed:hover {
+  max-height: none;
+}
+
+/* Softer background to blend with AnuPpuccin */
+.metadata-container {
+  background-color: var(--ctp-surface0);
+  border-radius: 6px;
+  border: 1px solid var(--ctp-surface1);
+}

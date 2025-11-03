@@ -1,0 +1,53 @@
+/* .inline-title {
+    padding: 0px;
+    margin: 0px;
+    margin-bottom: -12px;
+}
+
+.view-content{
+    margin-top: -20px;
+    margin-left: -10px;
+} */
+.inline-title {
+  margin-top: 0.4em;
+  margin-bottom: 0rem;
+  padding: 0;
+}
+
+.view-content {
+  padding-top: 0 !important;   /* instead of negative margin */
+}
+
+.markdown-reading-view,
+.markdown-source-view {
+  --file-margins: 0 var(--size-4-6) var(--size-4-6) var(--size-4-6);
+  padding-top: 0 !important;
+}
+
+/* Compact nav callout */
+.callout[data-callout="nav"] {
+  --callout-color: var(--ctp-overlay0);        /* neutral line */
+  --callout-icon: lucide-arrow-left-right;     /* icon */
+  /* background: var(--ctp-surface0); */
+  border-radius: 2px;
+  padding: 0px 0px;
+  margin-bottom: 0px;
+  font-size: 0.8em;                            /* smaller */
+}
+
+/* Put both links on one line and space them */
+.callout[data-callout="nav"] .callout-content p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;                                   /* kill extra gap */
+}
+
+/* Subtle link style */
+.callout[data-callout="nav"] a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Optional: dim arrows a bit */
+.callout[data-callout="nav"] a::first-letter { opacity: 0.9; }

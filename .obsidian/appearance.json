@@ -1,0 +1,16 @@
+{
+  "cssTheme": "AnuPpuccin",
+  "accentColor": "#8b7fc8",
+  "theme": "obsidian",
+  "translucency": false,
+  "enabledCssSnippets": [
+    "extended-colorschemes",
+    "custom-rainbow-colors",
+    "note-compact-header",
+    "tasks-grid-layout",
+    "header-spacing-liveprev"
+  ],
+  "showViewHeader": true,
+  "showRibbon": true,
+  "baseFontSize": 14
+}

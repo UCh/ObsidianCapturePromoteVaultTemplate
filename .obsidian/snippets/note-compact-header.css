@@ -1,0 +1,162 @@
+/* =========================
+   Obsidian note header band
+   ========================= */
+
+/* Tunables (added unified gap knob) */
+:root {
+  --note-header-radius: 8px;
+  --note-bleed-x: 5px;
+  --note-header-padding: calc(var(--note-bleed-x) + 6px);
+  --note-border-width: 1px;
+  --note-seam-fix: 4px;
+
+  /* Finer controls */
+  --note-title-pad-bottom: 9px;     /* extra room inside title pill bottom */
+  --note-gap-title-to-props: 10px;   /* small gap between title pill and Properties */
+  --note-gap-after-band: 0.2rem;   /* ✅ single knob: gap from header band to first content */
+}
+
+/* DARK mode */
+body.theme-dark.anp-theme-ext-dark {
+  --note-header-bg: rgb(var(--ctp-blue), 0.7);
+  --note-header-border: rgb(var(--ctp-blue));
+  --note-header-accent: rgb(var(--ctp-blue, var(--ctp-ext-sapphire, 116, 199, 236)));
+
+  --note-props-bg: rgba(var(--ctp-blue), 0.4);   /* background of the box */
+  --note-props-border: rgba(var(--ctp-sapphire), 0.7);/* outline color */
+}
+
+/* LIGHT mode */
+body.theme-light.anp-theme-ext-light {
+  --note-header-bg: rgb(var(--ctp-flamingo, var(--ctp-ext-flamingo, 197, 103, 131)));
+  --note-header-border: rgb(var(--ctp-surface2, var(--ctp-ext-surface2, 201, 197, 197)));
+  --note-header-accent: rgb(var(--ctp-sapphire, var(--ctp-ext-sapphire, 0, 119, 188)));
+
+  --note-props-bg: rgba(var(--ctp-sapphire), 0.15);   /* background of the box */
+  --note-props-border: rgba(var(--ctp-sapphire), 0.7);/* outline color */
+}
+
+/* Optional per-flavor */
+body.theme-dark.anp-theme-ext-dark.ctp-nord-dark {
+  --note-header-bg: rgb(var(--ctp-flamingo, var(--ctp-ext-flamingo, 239, 171, 150)));
+}
+
+/* Safety + layout trims */
+.markdown-reading-view .markdown-preview-view,
+.markdown-source-view .cm-editor { position: relative; }
+
+.markdown-reading-view,
+.markdown-source-view { --file-margins: 0; }
+
+.view-content { padding-top: 5px !important; }
+
+.markdown-preview-view .markdown-preview-sizer { padding-inline: 0 !important; }
+
+.markdown-reading-view .markdown-preview-view { padding-right: 0 !important; scrollbar-gutter: stable; }
+.markdown-source-view .cm-sizer,
+.markdown-source-view .cm-scroller { padding-right: 0 !important; scrollbar-gutter: stable; }
+
+/* ============== Title pill ONLY ============== */
+.inline-title {
+  box-sizing: border-box;
+  display: block;
+
+  /* tighter external spacing so Properties sits closer */
+  margin-top: 0;
+  margin-bottom: var(--note-gap-title-to-props);
+
+  /* comfy inner space (extra on bottom) */
+  padding-top: var(--note-bleed-x) !important;
+  padding-inline: var(--note-header-padding) !important;
+  padding-bottom: var(--note-title-pad-bottom) !important;
+
+  color: inherit;
+  background: var(--note-header-bg);
+  border-radius: var(--note-header-radius);
+
+  box-shadow:
+    inset 0   1px 0 0 var(--note-header-border),
+    inset 0  -1px 0 0 var(--note-header-border),
+    inset 1px  0  0 0 var(--note-header-border),
+    inset -1px 0  0 0 var(--note-header-border);
+  background-clip: padding-box;
+}
+
+/* ============== Properties header (align chevron with pill left) ============== */
+.metadata-properties-title {
+  /* align chevron+label to same left inset as pill content */
+  padding-left: calc(var(--note-header-padding) + 1px) !important; /* +1px ≈ pill inset border */
+  margin: 0 !important;
+
+  font-size: 0.85em;
+  line-height: 1.1;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* ============== Expanded metadata CONTENT pill ============== */
+.metadata-content {
+  box-sizing: border-box;
+
+  /* small breathing room under the Properties header text */
+  margin-top: 0.25rem;
+
+  /* keep the right-edge correction so it doesn’t look short */
+  margin-inline-start: var(--note-seam-fix);
+  margin-inline-end: calc(var(--note-seam-fix) * -1);
+
+  padding-top: var(--note-header-padding) !important;
+  padding-inline: var(--note-header-padding) !important;
+  padding-bottom: var(--note-header-padding) !important;
+
+  background: var(--note-props-bg);
+  border-radius: var(--note-header-radius);
+  overflow: hidden;
+
+  box-shadow:
+    inset 0   1px 0 0 var(--note-header-border),
+    inset 0  -1px 0 0 var(--note-header-border),
+    inset 1px  0  0 0 var(--note-header-border),
+    inset -1px 0  0 0 var(--note-header-border);
+  background-clip: padding-box;
+
+  /* ✅ unified gap when metadata is open */
+  margin-bottom: var(--note-gap-after-band) !important;
+}
+
+/* Labels (left column / keys) */
+.metadata-container .metadata-property .metadata-property-key,
+.metadata-container .metadata-property .metadata-property-key input {
+  color: var(--text-normal) !important;
+  opacity: 0.95;
+}
+
+/* “Add property” button (collapsed state & toolbar button) */
+.metadata-container .metadata-add-button,
+.metadata-container .metadata-add-button .clickable-icon,
+.metadata-container .metadata-add-button button {
+  color: var(--note-header-accent) !important;
+  background: transparent !important;
+  border: 1px dashed color-mix(in oklab, var(--note-header-border) 50%, transparent) !important;
+  padding: 2px 6px !important;
+  border-radius: 6px !important;
+}
+
+/* ============== Unified post-header spacing ============== */
+
+/* Neutralize container so themes don’t inject stray space */
+.metadata-container {
+  margin: 0px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.metadata-properties-title {
+  margin-left: 10px !important;          /* pull it in from the edge so arrow isn't cut */
+  padding-left: 0px !important;         /* space for the chevron */
+  font-size: 0.8em;                     /* smaller text */
+  line-height: 0em;                     /* tighter line spacing */
+  font-weight: 500;
+  opacity: 0.9;
+}

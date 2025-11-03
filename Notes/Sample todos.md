@@ -1,0 +1,12 @@
+- [ ] For today 📅 2025-11-01 
+	- [x] Subtask 1 ✅ 2025-11-01
+- [ ] For tomorrow 📅 2025-11-04
+- [ ] For a few days ahead with a lot of text, maybe some link to a previous note, but basically enough text to go through multiple lines, so I can see how it behaves with the Taskl CSS tweaks that I did. Hopefully it will look good! 📅 2025-11-04
+	- [ ] Of course, I want to see how it looks with a long text subtask that spans over more than one line of text, to see if any artefacts arise
+	- [ ] Then a shorter one...
+- [ ] For next month 📅 2025-12-01 
+- [ ] Old task that I didn't complete 📅 2025-10-31
+	- [x] Old task sub task 1 ✅ 2025-11-02
+	- [ ] Old task sub task 2
+	- [x] Another failed subtask ✅ 2025-11-02
+

@@ -1,0 +1,19 @@
+/* Fix on header margin so editor and preview reflect the same padding */    
+  body {    
+    /* --heading-spacing: var(--p-spacing);     */
+    --heading-spacing: 0.2em;  
+    --non-heading-spacing: 0.4em;  
+  }    
+      
+  .markdown-source-view.mod-cm6 .cm-content > .HyperMD-header + *:not(.HyperMD-header) {    
+    /* dont use margin-top, it breaks cm-line, skipping empty lines when trying to navigate */    
+    padding-top: var(--non-heading-spacing) !important;    
+  }    
+  .markdown-source-view.mod-cm6 .cm-content > .HyperMD-header + .cm-line.cm-active:not(.HyperMD-header) {    
+    padding-top: var(--non-heading-spacing) !important;    
+  }
+
+  .markdown-source-view.mod-cm6 .cm-content > .HyperMD-header {    
+    /* dont use margin-top, it breaks cm-line, skipping empty lines when trying to navigate */    
+    padding-top: var(--heading-spacing) !important;    
+  }

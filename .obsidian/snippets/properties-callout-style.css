@@ -1,0 +1,39 @@
+/* --- Properties styled as a callout (AnuPpuccin-friendly) --- */
+.metadata-container {
+  background-color: var(--ctp-surface0);
+  border-left: 4px solid var(--ctp-lavender);
+  border-radius: 8px;
+  padding: 0.6em 0.9em;
+  margin-bottom: 1em;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ctp-lavender) 30%, var(--ctp-base));
+}
+
+/* Hide the default header chevron & add a label */
+.metadata-container::before {
+  content: "📋 Properties";
+  display: block;
+  font-weight: 600;
+  color: var(--ctp-lavender);
+  margin-bottom: 0.4em;
+}
+
+/* Make the property table readable */
+.metadata-property {
+  background: transparent;
+  border: none;
+  padding: 3px 0;
+  font-size: 0.9em;
+}
+
+/* Keep keys colored like callout headings */
+.metadata-property-key {
+  color: var(--ctp-sky);
+  font-weight: 600;
+  margin-right: 0.5em;
+}
+
+/* Don’t auto-collapse on hover */
+.metadata-container.is-collapsed {
+  max-height: none !important;
+  overflow: visible !important;
+}

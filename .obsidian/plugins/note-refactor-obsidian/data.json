@@ -1,0 +1,13 @@
+{
+  "includeFirstLineAsNoteHeading": false,
+  "excludeFirstLineInNote": true,
+  "openNewNote": false,
+  "headingFormat": "#",
+  "newFileLocation": 2,
+  "customFolder": "Notes/",
+  "fileNamePrefix": "",
+  "transcludeByDefault": false,
+  "noteLinkTemplate": "",
+  "refactoredNoteTemplate": "---\naliases: []\ntags: []\nrelated: []\n---\n{{new_note_content}}",
+  "normalizeHeaderLevels": true
+}
